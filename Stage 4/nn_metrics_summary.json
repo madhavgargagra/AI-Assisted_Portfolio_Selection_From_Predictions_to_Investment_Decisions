@@ -1,0 +1,65 @@
+{
+    "model_architecture": {
+        "input_dim": 5,
+        "features": [
+            "ret_1w",
+            "ret_4w",
+            "vol_8w",
+            "nifty_ret_1w",
+            "log_volume"
+        ],
+        "hidden_layers": [
+            64,
+            32,
+            16
+        ],
+        "dropout": [
+            0.3,
+            0.2
+        ],
+        "activation": "ReLU",
+        "output": "linear (regression)",
+        "total_params": 3201
+    },
+    "training": {
+        "optimizer": "AdamW",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "loss_function": "MSELoss",
+        "batch_size": 128,
+        "epochs_trained": 66,
+        "best_val_mse": 0.0014276295940258673,
+        "early_stopping_patience": 20
+    },
+    "performance": {
+        "training": {
+            "mae": 0.03387112477863071,
+            "rmse": 0.046906972350403205,
+            "dir_acc": 53.22683706070288
+        },
+        "validation": {
+            "mae": 0.028746795527201736,
+            "rmse": 0.03778398526481294,
+            "dir_acc": 54.0
+        },
+        "test": {
+            "mae": 0.03051607383658521,
+            "rmse": 0.04106037401178204,
+            "dir_acc": 52.604166666666664
+        },
+        "naive_val": {
+            "mae": 0.028906071596799598,
+            "rmse": 0.03804496603547953,
+            "dir_acc": 52.666666666666664
+        },
+        "naive_test": {
+            "mae": 0.030712449805287232,
+            "rmse": 0.041391715376104324,
+            "dir_acc": 49.47916666666667
+        },
+        "val_mae_improvement_pct": 0.5510125063673359,
+        "val_rmse_improvement_pct": 0.6859797704200988,
+        "test_mae_improvement_pct": 0.6394018384955303,
+        "test_rmse_improvement_pct": 0.8005016494522278
+    }
+}
